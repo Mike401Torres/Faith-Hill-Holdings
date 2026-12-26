@@ -1,4 +1,10 @@
-import mongoose, { Schema, models, model } from "mongoose";
+import {
+  Schema,
+  models,
+  model,
+  type InferSchemaType,
+  type Model,
+} from "mongoose";
 
 const LeadSchema = new Schema(
   {
@@ -50,9 +56,13 @@ const LeadSchema = new Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
-const Lead = models.Lead || model("Lead", LeadSchema);
+export type LeadRecord = InferSchemaType<typeof LeadSchema>;
+
+const Lead =
+  (models.Lead as Model<LeadRecord> | undefined) ||
+  model<LeadRecord>("Lead", LeadSchema);
 
 export default Lead;

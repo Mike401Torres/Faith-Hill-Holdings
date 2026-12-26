@@ -1,18 +1,11 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI;
-
-if (!MONGODB_URI) {
-  throw new Error("Please define the MONGODB_URI environment variable in .env.local");
-}
-
 type MongooseCache = {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
 };
 
 declare global {
-  // eslint-disable-next-line no-var
   var mongooseCache: MongooseCache | undefined;
 }
 
@@ -21,21 +14,33 @@ const cached: MongooseCache = global.mongooseCache || {
   promise: null,
 };
 
-if (!global.mongooseCache) {
-  global.mongooseCache = cached;
-}
+global.mongooseCache = cached;
 
 export async function connectToDatabase() {
-  if (cached.conn) {
+  if (cached.conn?.connection.readyState === 1) {
     return cached.conn;
   }
 
+  const uri = process.env.MONGODB_URI;
+  if (!uri || !/^mongodb(?:\+srv)?:\/\//.test(uri)) {
+    throw new Error("The database connection is not configured.");
+  }
+
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI as string, {
+    cached.promise = mongoose.connect(uri, {
       dbName: process.env.DB_NAME || "faith_hill_holdings",
+      serverSelectionTimeoutMS: 5000,
+      connectTimeoutMS: 5000,
     });
   }
 
-  cached.conn = await cached.promise;
-  return cached.conn;
+  try {
+    cached.conn = await cached.promise;
+    return cached.conn;
+  } catch (error) {
+    // A rejected promise must not poison subsequent requests on a warm instance.
+    cached.promise = null;
+    cached.conn = null;
+    throw error;
+  }
 }

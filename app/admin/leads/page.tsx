@@ -68,25 +68,33 @@ export default async function LeadsPage() {
 
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             <div className="rounded-2xl bg-white p-4 shadow-sm border border-stone-200">
-              <p className="text-xs uppercase tracking-[0.2em] text-stone-500">Total</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-stone-500">
+                Total
+              </p>
               <p className="mt-2 text-2xl font-semibold">{leads.length}</p>
             </div>
             <div className="rounded-2xl bg-white p-4 shadow-sm border border-stone-200">
-              <p className="text-xs uppercase tracking-[0.2em] text-stone-500">New</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-stone-500">
+                New
+              </p>
               <p className="mt-2 text-2xl font-semibold">
-                {leads.filter((lead: any) => lead.status === "new").length}
+                {leads.filter((lead) => lead.status === "new").length}
               </p>
             </div>
             <div className="rounded-2xl bg-white p-4 shadow-sm border border-stone-200">
-              <p className="text-xs uppercase tracking-[0.2em] text-stone-500">Chat</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-stone-500">
+                Chat
+              </p>
               <p className="mt-2 text-2xl font-semibold">
-                {leads.filter((lead: any) => lead.source === "website_chat").length}
+                {leads.filter((lead) => lead.source === "website_chat").length}
               </p>
             </div>
             <div className="rounded-2xl bg-white p-4 shadow-sm border border-stone-200">
-              <p className="text-xs uppercase tracking-[0.2em] text-stone-500">Forms</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-stone-500">
+                Forms
+              </p>
               <p className="mt-2 text-2xl font-semibold">
-                {leads.filter((lead: any) => lead.source === "website_form").length}
+                {leads.filter((lead) => lead.source === "website_form").length}
               </p>
             </div>
           </div>
@@ -98,7 +106,7 @@ export default async function LeadsPage() {
           </div>
         ) : (
           <div className="grid gap-5">
-            {leads.map((lead: any) => (
+            {leads.map((lead) => (
               <div
                 key={String(lead._id)}
                 className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm"
@@ -112,7 +120,7 @@ export default async function LeadsPage() {
 
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${getInquiryColor(
-                          lead.inquiryType
+                          lead.inquiryType,
                         )}`}
                       >
                         {lead.inquiryType}
@@ -120,7 +128,7 @@ export default async function LeadsPage() {
 
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${getStatusColor(
-                          lead.status
+                          lead.status,
                         )}`}
                       >
                         {lead.status}
@@ -133,23 +141,33 @@ export default async function LeadsPage() {
 
                     <div className="mt-4 grid gap-2 text-sm text-stone-600">
                       <p>
-                        <span className="font-medium text-stone-800">Phone:</span>{" "}
+                        <span className="font-medium text-stone-800">
+                          Phone:
+                        </span>{" "}
                         {lead.phone || "—"}
                       </p>
                       <p>
-                        <span className="font-medium text-stone-800">Email:</span>{" "}
+                        <span className="font-medium text-stone-800">
+                          Email:
+                        </span>{" "}
                         {lead.email || "—"}
                       </p>
                       <p>
-                        <span className="font-medium text-stone-800">Preferred Contact:</span>{" "}
+                        <span className="font-medium text-stone-800">
+                          Preferred Contact:
+                        </span>{" "}
                         {lead.preferredContactMethod || "—"}
                       </p>
                       <p>
-                        <span className="font-medium text-stone-800">Timeline:</span>{" "}
+                        <span className="font-medium text-stone-800">
+                          Timeline:
+                        </span>{" "}
                         {lead.timeline || "—"}
                       </p>
                       <p>
-                        <span className="font-medium text-stone-800">Created:</span>{" "}
+                        <span className="font-medium text-stone-800">
+                          Created:
+                        </span>{" "}
                         {lead.createdAt
                           ? new Date(lead.createdAt).toLocaleString()
                           : "—"}
