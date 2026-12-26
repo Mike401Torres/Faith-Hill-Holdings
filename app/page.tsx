@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   ArrowRight,
   MapPin,
+  MessageCircle,
   Phone,
   Building2,
   Home,
@@ -15,6 +16,7 @@ import { useState } from "react";
 import ChatWidget from "@/components/ChatWidget";
 
 export default function HomePage() {
+  const [chatOpen, setChatOpen] = useState(false);
   const [form, setForm] = useState({
     fullName: "",
     phone: "",
@@ -326,6 +328,16 @@ export default function HomePage() {
               </div>
             </a>
           )}
+          <button
+            type="button"
+            className="inline-chat-button"
+            onClick={() => setChatOpen(true)}
+            aria-haspopup="dialog"
+            aria-controls="support-chat"
+          >
+            <MessageCircle size={19} aria-hidden="true" /> Ask a question{" "}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </button>
           <div className="next-steps">
             <span className="eyebrow">WHAT HAPPENS NEXT</span>
             <p>
@@ -337,8 +349,8 @@ export default function HomePage() {
           </div>
         </div>
         <form onSubmit={onSubmit} className="inquiry-form">
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="md:col-span-2">
+          <div className="form-fields">
+            <div className="field-wide">
               <label
                 htmlFor="fullName"
                 className="mb-2 block text-sm font-medium"
@@ -428,7 +440,7 @@ export default function HomePage() {
               </select>
             </div>
 
-            <div className="md:col-span-2">
+            <div className="field-wide">
               <label
                 htmlFor="timeline"
                 className="mb-2 block text-sm font-medium"
@@ -445,7 +457,7 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="md:col-span-2">
+            <div className="field-wide">
               <label
                 htmlFor="message"
                 className="mb-2 block text-sm font-medium"
@@ -504,16 +516,27 @@ export default function HomePage() {
             <br />
             Lasting possibilities.
           </p>
-          <a href="#top" className="text-link">
-            Back to top <ArrowUpRight size={16} />
-          </a>
+          <div className="footer-links">
+            <button
+              type="button"
+              className="text-link"
+              onClick={() => setChatOpen(true)}
+              aria-haspopup="dialog"
+              aria-controls="support-chat"
+            >
+              <MessageCircle size={17} aria-hidden="true" /> Ask a question
+            </button>
+            <a href="#top" className="text-link">
+              Back to top <ArrowUpRight size={16} />
+            </a>
+          </div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Faith Hill Holdings LLC</span>
           <span>Winslow, Maine</span>
         </div>
       </footer>
-      <ChatWidget />
+      <ChatWidget open={chatOpen} onOpenChange={setChatOpen} />
     </main>
   );
 }

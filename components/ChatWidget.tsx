@@ -1,15 +1,73 @@
 "use client";
 
 import { MessageCircle, X, Send } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type ChatMessage = {
   role: "assistant" | "user";
   content: string;
 };
 
-export default function ChatWidget() {
-  const [open, setOpen] = useState(false);
+type ChatWidgetProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
+
+export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
+  const [hideLauncher, setHideLauncher] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const transcriptRef = useRef<HTMLDivElement>(null);
+
+  // Inline chat links replace the floating control near the form and footer.
+  useEffect(() => {
+    const sections = document.querySelectorAll("#intake, .site-footer");
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      setHideLauncher(visible.size > 0);
+    });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const trigger =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    closeRef.current?.focus({ preventScroll: true });
+    const viewport = window.visualViewport;
+    const fitPanel = () => {
+      if (!viewport || !panelRef.current) return;
+      panelRef.current.style.setProperty(
+        "--chat-visible-height",
+        `${viewport.height}px`,
+      );
+      panelRef.current.style.setProperty(
+        "--chat-visible-top",
+        `${viewport.offsetTop}px`,
+      );
+    };
+    fitPanel();
+    viewport?.addEventListener("resize", fitPanel);
+    viewport?.addEventListener("scroll", fitPanel);
+    return () => {
+      viewport?.removeEventListener("resize", fitPanel);
+      viewport?.removeEventListener("scroll", fitPanel);
+      requestAnimationFrame(() => {
+        const target = trigger?.isConnected
+          ? trigger
+          : document.querySelector<HTMLButtonElement>(".chat-launcher");
+        target?.focus({ preventScroll: true });
+      });
+    };
+  }, [open]);
+
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -20,6 +78,11 @@ export default function ChatWidget() {
     },
   ]);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const transcript = transcriptRef.current;
+    if (transcript) transcript.scrollTop = transcript.scrollHeight;
+  }, [messages, loading, open]);
 
   useEffect(() => {
     if (!open || sessionId) return;
@@ -93,37 +156,61 @@ export default function ChatWidget() {
 
   return (
     <>
-      {!open && (
+      {!open && !hideLauncher && (
         <button
-          onClick={() => setOpen(true)}
-          className="chat-launcher fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-stone-900 px-5 py-4 text-sm font-semibold text-white shadow-2xl"
+          onClick={() => onOpenChange(true)}
+          type="button"
+          aria-label="Ask a question"
+          aria-haspopup="dialog"
+          aria-controls="support-chat"
+          title="Ask a question"
+          className="chat-launcher"
         >
           <MessageCircle className="h-5 w-5" />
-          Ask a Question
         </button>
       )}
 
       {open && (
         <div
+          ref={panelRef}
+          id="support-chat"
           role="dialog"
           aria-label="Faith Hill support chat"
-          className="chat-panel fixed bottom-6 right-6 z-50 flex h-[540px] w-[360px] flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              onOpenChange(false);
+            }
+          }}
+          className="chat-panel"
         >
-          <div className="chat-header flex items-center justify-between bg-stone-900 px-5 py-4 text-white">
+          <div className="chat-header flex items-center justify-between px-5 py-3 text-white">
             <div>
               <p className="text-sm font-semibold">Faith Hill Holdings</p>
               <p className="text-xs text-stone-300">Support Assistant</p>
             </div>
-            <button aria-label="Close chat" onClick={() => setOpen(false)}>
+            <button
+              ref={closeRef}
+              type="button"
+              className="chat-close"
+              aria-label="Close chat"
+              onClick={() => onOpenChange(false)}
+            >
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-stone-50 p-4">
+          <div
+            ref={transcriptRef}
+            role="log"
+            aria-label="Chat messages"
+            aria-live="polite"
+            className="chat-transcript flex-1 space-y-3 overflow-y-auto bg-stone-50 p-4"
+          >
             {messages.map((msg, index) => (
               <div
                 key={index}
-                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-6 ${
+                className={`chat-message max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-6 ${
                   msg.role === "assistant"
                     ? "bg-white text-stone-800 shadow-sm"
                     : "ml-auto bg-stone-900 text-white"
@@ -139,7 +226,7 @@ export default function ChatWidget() {
             )}
           </div>
 
-          <div className="border-t border-stone-200 bg-white p-3">
+          <div className="chat-composer border-t border-stone-200 bg-white p-3">
             <div className="flex items-center gap-2">
               <input
                 aria-label="Your question"
