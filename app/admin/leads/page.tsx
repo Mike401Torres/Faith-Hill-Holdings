@@ -1,6 +1,9 @@
 import { connectToDatabase } from "@/lib/mongodb";
 import Lead from "@/models/Lead";
 
+// Read current leads at request time; do not query the database during builds.
+export const dynamic = "force-dynamic";
+
 function getSourceLabel(source: string) {
   switch (source) {
     case "website_chat":
