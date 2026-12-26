@@ -1,6 +1,16 @@
 "use client";
 
-import { Phone, Building2, Home, Handshake, Send } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  MapPin,
+  Phone,
+  Building2,
+  Home,
+  Handshake,
+  Send,
+} from "lucide-react";
 import { useState } from "react";
 import ChatWidget from "@/components/ChatWidget";
 
@@ -15,10 +25,14 @@ export default function HomePage() {
     message: "",
   });
 
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
 
   const onChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >,
   ) => {
     setForm((prev) => ({
       ...prev,
@@ -60,169 +74,281 @@ export default function HomePage() {
   };
 
   return (
-    <main className="min-h-screen bg-stone-50 text-stone-900">
-      <section className="relative overflow-hidden bg-[linear-gradient(rgba(15,23,15,0.72),rgba(15,23,15,0.56)),url('/hero.jpg')] bg-cover bg-center">
-        <div className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-stone-200">Winslow, Maine</p>
-              <h1 className="mt-2 text-2xl font-semibold text-white md:text-3xl">
-                Faith Hill Holdings LLC
-              </h1>
-            </div>
-            <a
-              href={`tel:${process.env.NEXT_PUBLIC_PHONE || "(207) 555-0148"}`}
-              className="hidden rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur md:inline-flex"
-            >
-              <Phone className="mr-2 h-4 w-4" />
-              {process.env.NEXT_PUBLIC_PHONE || "(207) 555-0148"}
+    <main className="site-home" id="top">
+      <header className="site-header">
+        <a
+          href="#top"
+          className="brand-lockup"
+          aria-label="Faith Hill Holdings home"
+        >
+          <Image src="/brand/fhh-monogram.svg" width={56} height={56} alt="" />
+          <span>
+            Faith Hill Holdings<small>LLC · CENTRAL MAINE</small>
+          </span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#opportunities">What we do</a>
+          <a href="#properties">Our properties</a>
+          <a href="#intake" className="nav-contact">
+            Let’s connect <ArrowUpRight size={16} />
+          </a>
+        </nav>
+      </header>
+
+      <section className="hero-section">
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span /> ROOTED IN WINSLOW, MAINE
+          </p>
+          <h1>
+            A place to live.
+            <br />
+            Room to grow.
+            <br />
+            <em>A future here.</em>
+          </h1>
+          <p className="hero-description">
+            Affordable homes, spaces for small businesses, and local investment
+            opportunities. Building what’s next, right here in Central Maine.
+          </p>
+          <div className="hero-actions">
+            <a href="#intake" className="button button-gold">
+              Find your opportunity <ArrowUpRight size={18} />
+            </a>
+            <a href="#properties" className="text-link">
+              Explore our properties <ArrowRight size={17} />
             </a>
           </div>
-
-          <div className="mt-20 max-w-3xl">
-            <p className="text-sm uppercase tracking-[0.35em] text-stone-200">
-              Affordable Housing • Commercial Space • Local Investment
+          <div className="hero-location">
+            <MapPin size={16} /> Winslow &amp; Central Maine{" "}
+            <span>Local roots. Long-term vision.</span>
+          </div>
+        </div>
+        <div className="hero-photo">
+          <Image
+            src="/dock.jpg"
+            alt="A quiet Maine waterfront with a wooden dock and tree-lined shore"
+            fill
+            priority
+            sizes="(max-width: 800px) 100vw, 50vw"
+          />
+          <div className="photo-caption">
+            <span>THE PLACE WE CALL HOME</span>
+            <p>
+              Invested in Maine.
+              <br />
+              Invested in its people.
             </p>
-            <h2 className="mt-5 text-5xl font-semibold leading-tight text-white md:text-7xl md:leading-[1.02]">
-              Professional property opportunities with a strong local foundation.
+          </div>
+          <span className="photo-index">01 / CENTRAL MAINE</span>
+        </div>
+      </section>
+
+      <section
+        id="opportunities"
+        className="opportunities-section section-shell"
+      >
+        <div className="section-intro">
+          <p className="eyebrow">A STRONG LOCAL FOUNDATION</p>
+          <h2>
+            Good spaces.
+            <br />
+            <em>Greater possibilities.</em>
+          </h2>
+          <p>
+            Whether you’re looking for a home, a place for your business, or a
+            local partnership, the next step starts with a conversation.
+          </p>
+        </div>
+        <div className="opportunity-list">
+          {[
+            {
+              icon: Home,
+              number: "01",
+              title: "A home in your community",
+              body: "Explore affordable housing and upcoming residential opportunities.",
+              type: "housing",
+            },
+            {
+              icon: Building2,
+              number: "02",
+              title: "Space for your next chapter",
+              body: "Find room for your small business to take root and grow.",
+              type: "commercial",
+            },
+            {
+              icon: Handshake,
+              number: "03",
+              title: "Build something together",
+              body: "Connect about local development and investment partnerships.",
+              type: "partnership",
+            },
+          ].map(({ icon: Icon, number, title, body, type }) => (
+            <a
+              key={type}
+              href="#intake"
+              className="opportunity-row"
+              onClick={() =>
+                setForm((prev) => ({ ...prev, inquiryType: type }))
+              }
+            >
+              <span className="opportunity-icon">
+                <Icon size={24} strokeWidth={1.4} />
+              </span>
+              <div>
+                <span className="item-number">{number}</span>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+              <ArrowUpRight size={22} />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="properties" className="properties-section section-shell">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">OUR CORNER OF MAINE</p>
+            <h2>
+              Local places.
+              <br />
+              <em>Lasting potential.</em>
             </h2>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-stone-200 md:text-lg">
-              Faith Hill Holdings LLC provides affordable housing and commercial space for small
-              businesses in Winslow and across Central Maine.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-4">
+          </div>
+          <p>
+            A closer look at the places and possibilities that shape our work in
+            Central Maine. Contact us for current availability.
+          </p>
+        </div>
+        <div className="property-grid">
+          {[
+            {
+              src: "/dock.jpg",
+              alt: "Wooden dock extending into a Maine waterfront",
+              category: "WATERFRONT",
+              title: "A connection to the water",
+              body: "Waterfront access and room to imagine what comes next.",
+            },
+            {
+              src: "/office.jpg",
+              alt: "Commercial property space in Central Maine",
+              category: "COMMERCIAL",
+              title: "Made for local business",
+              body: "Space for entrepreneurs, ideas, and everyday enterprise.",
+            },
+            {
+              src: "/shoreline.jpg",
+              alt: "Sunlight across a rocky Maine shoreline",
+              category: "LOCAL LANDSCAPE",
+              title: "Rooted in the community",
+              body: "The natural setting that makes Central Maine a place to call home.",
+            },
+            {
+              src: "/winter.jpg",
+              alt: "Maine property landscape in winter",
+              category: "YEAR-ROUND",
+              title: "A long-term perspective",
+              body: "Exploring the potential of Maine through every season.",
+            },
+          ].map((property) => (
+            <article className="property-card" key={property.src}>
               <a
                 href="#intake"
-                className="rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-stone-900"
+                aria-label={`Inquire about ${property.category.toLowerCase()} opportunities`}
               >
-                Submit an Inquiry
+                <div className="property-image">
+                  <Image
+                    src={property.src}
+                    alt={property.alt}
+                    fill
+                    sizes="(max-width: 650px) 100vw, 50vw"
+                  />
+                  <span className="property-category">{property.category}</span>
+                  <span className="property-arrow">
+                    <ArrowUpRight size={20} />
+                  </span>
+                </div>
+                <div className="property-description">
+                  <h3>{property.title}</h3>
+                  <p>{property.body}</p>
+                </div>
               </a>
-              <a
-                href={`tel:${process.env.NEXT_PUBLIC_PHONE || "(207) 555-0148"}`}
-                className="rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur"
-              >
-                Call a Receptionist
-              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="local-statement">
+        <p className="eyebrow">LOCAL ROOTS. LONG-TERM VISION.</p>
+        <h2>
+          More than property.
+          <br />
+          <em>A stake in our community.</em>
+        </h2>
+        <p>
+          Our focus is simple: housing, small business, and thoughtful local
+          investment in Winslow and across Central Maine.
+        </p>
+        <a href="#intake" className="text-link">
+          Start a conversation <ArrowUpRight size={18} />
+        </a>
+      </section>
+
+      <section id="intake" className="intake-section section-shell">
+        <div className="intake-copy">
+          <p className="eyebrow">LET’S CONNECT</p>
+          <h2>
+            Your next chapter
+            <br />
+            <em>starts here.</em>
+          </h2>
+          <p>
+            Tell us a little about what you’re looking for. We’ll help direct
+            your inquiry to the right place.
+          </p>
+          <div className="contact-note">
+            <MapPin size={21} />
+            <div>
+              <strong>Winslow &amp; Central Maine</strong>
+              <p>Housing · Commercial space · Partnerships</p>
             </div>
-
-            <p className="mt-6 text-sm text-stone-200">
-              A receptionist will pick up your call right away.
-            </p>
           </div>
-        </div>
-      </section>
-
-      <section className="-mt-10 relative z-10 mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-3 md:px-10">
-        <div className="rounded-3xl bg-white p-6 shadow-xl">
-          <Home className="h-8 w-8 text-green-800" />
-          <h3 className="mt-4 text-2xl font-semibold">Housing</h3>
-          <p className="mt-3 text-sm leading-7 text-stone-600">
-            Reach out about available or upcoming housing opportunities.
-          </p>
-        </div>
-        <div className="rounded-3xl bg-white p-6 shadow-xl">
-          <Building2 className="h-8 w-8 text-green-800" />
-          <h3 className="mt-4 text-2xl font-semibold">Commercial Space</h3>
-          <p className="mt-3 text-sm leading-7 text-stone-600">
-            Tell us what kind of business space you are looking for.
-          </p>
-        </div>
-        <div className="rounded-3xl bg-white p-6 shadow-xl">
-          <Handshake className="h-8 w-8 text-green-800" />
-          <h3 className="mt-4 text-2xl font-semibold">Partnerships</h3>
-          <p className="mt-3 text-sm leading-7 text-stone-600">
-            Start a conversation about local development and investment opportunities.
-          </p>
-        </div>
-      </section>
-
-<section className="mx-auto max-w-7xl px-6 py-24 md:px-10">
-  <div className="mb-12">
-    <p className="text-sm uppercase tracking-[0.3em] text-stone-500">
-      Local Properties
-    </p>
-    <h3 className="mt-4 text-4xl font-semibold md:text-5xl">
-      Affordable housing and commercial opportunities in Central Maine
-    </h3>
-  </div>
-
-  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
-    <div className="overflow-hidden rounded-3xl shadow-lg">
-      <img src="/dock.jpg" className="h-64 w-full object-cover" />
-      <div className="bg-white p-6">
-        <h4 className="text-xl font-semibold">Waterfront Access</h4>
-        <p className="mt-2 text-sm text-stone-600">
-          Scenic Maine waterfront properties with development potential.
-        </p>
-      </div>
-    </div>
-
-    <div className="overflow-hidden rounded-3xl shadow-lg">
-      <img src="/shoreline.jpg" className="h-64 w-full object-cover" />
-      <div className="bg-white p-6">
-        <h4 className="text-xl font-semibold">Residential Opportunities</h4>
-        <p className="mt-2 text-sm text-stone-600">
-          Affordable housing projects supporting local families and growth.
-        </p>
-      </div>
-    </div>
-
-    <div className="overflow-hidden rounded-3xl shadow-lg">
-      <img src="/winter.jpg" className="h-64 w-full object-cover" />
-      <div className="bg-white p-6">
-        <h4 className="text-xl font-semibold">Year-Round Properties</h4>
-        <p className="mt-2 text-sm text-stone-600">
-          Maine investment properties designed for long-term sustainability.
-        </p>
-      </div>
-    </div>
-
-    <div className="overflow-hidden rounded-3xl shadow-lg">
-      <img src="/office.jpg" className="h-64 w-full object-cover" />
-      <div className="bg-white p-6">
-        <h4 className="text-xl font-semibold">Commercial Space</h4>
-        <p className="mt-2 text-sm text-stone-600">
-          Space for local entrepreneurs and small businesses.
-        </p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-      <section id="intake" className="mx-auto grid max-w-7xl gap-10 px-6 py-24 md:grid-cols-[0.9fr_1.1fr] md:px-10">
-        <div>
-          <p className="text-sm uppercase tracking-[0.3em] text-stone-500">Inquiry Form</p>
-          <h3 className="mt-4 text-4xl font-semibold md:text-5xl">
-            Tell us what you need and we’ll route it the right way.
-          </h3>
-          <p className="mt-6 text-base leading-8 text-stone-600">
-            This intake form is built to support housing inquiries, commercial space requests,
-            partnership conversations, and general questions.
-          </p>
-
-          <div className="mt-8 rounded-3xl bg-stone-900 p-6 text-white">
-            <p className="text-sm uppercase tracking-[0.3em] text-stone-300">Call Now</p>
+          {process.env.NEXT_PUBLIC_PHONE && (
             <a
-              href={`tel:${process.env.NEXT_PUBLIC_PHONE || "(207) 555-0148"}`}
-              className="mt-3 block text-3xl font-semibold"
+              className="contact-note"
+              href={`tel:${process.env.NEXT_PUBLIC_PHONE}`}
             >
-              {process.env.NEXT_PUBLIC_PHONE || "(207) 555-0148"}
+              <Phone size={21} />
+              <div>
+                <strong>{process.env.NEXT_PUBLIC_PHONE}</strong>
+                <p>Prefer a conversation? Give us a call.</p>
+              </div>
             </a>
-            <p className="mt-3 text-sm leading-7 text-stone-300">
-              A receptionist will pick up your call right away and help direct your inquiry.
+          )}
+          <div className="next-steps">
+            <span className="eyebrow">WHAT HAPPENS NEXT</span>
+            <p>
+              <span>01</span> Share your interests and preferred contact method.
+            </p>
+            <p>
+              <span>02</span> We’ll review your inquiry and follow up.
             </p>
           </div>
         </div>
-
-        <form onSubmit={onSubmit} className="rounded-3xl bg-white p-8 shadow-xl">
+        <form onSubmit={onSubmit} className="inquiry-form">
           <div className="grid gap-5 md:grid-cols-2">
             <div className="md:col-span-2">
-              <label className="mb-2 block text-sm font-medium">Full Name</label>
+              <label
+                htmlFor="fullName"
+                className="mb-2 block text-sm font-medium"
+              >
+                Full Name
+              </label>
               <input
+                id="fullName"
                 name="fullName"
+                autoComplete="name"
                 value={form.fullName}
                 onChange={onChange}
                 className="w-full rounded-2xl border border-stone-300 px-4 py-3"
@@ -231,9 +357,14 @@ export default function HomePage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium">Phone</label>
+              <label htmlFor="phone" className="mb-2 block text-sm font-medium">
+                Phone
+              </label>
               <input
+                id="phone"
                 name="phone"
+                type="tel"
+                autoComplete="tel"
                 value={form.phone}
                 onChange={onChange}
                 className="w-full rounded-2xl border border-stone-300 px-4 py-3"
@@ -242,9 +373,13 @@ export default function HomePage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium">Email</label>
+              <label htmlFor="email" className="mb-2 block text-sm font-medium">
+                Email
+              </label>
               <input
+                id="email"
                 name="email"
+                autoComplete="email"
                 type="email"
                 value={form.email}
                 onChange={onChange}
@@ -253,8 +388,14 @@ export default function HomePage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium">Inquiry Type</label>
+              <label
+                htmlFor="inquiryType"
+                className="mb-2 block text-sm font-medium"
+              >
+                Inquiry Type
+              </label>
               <select
+                id="inquiryType"
                 name="inquiryType"
                 value={form.inquiryType}
                 onChange={onChange}
@@ -268,8 +409,14 @@ export default function HomePage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium">Preferred Contact</label>
+              <label
+                htmlFor="preferredContactMethod"
+                className="mb-2 block text-sm font-medium"
+              >
+                Preferred Contact
+              </label>
               <select
+                id="preferredContactMethod"
                 name="preferredContactMethod"
                 value={form.preferredContactMethod}
                 onChange={onChange}
@@ -282,8 +429,14 @@ export default function HomePage() {
             </div>
 
             <div className="md:col-span-2">
-              <label className="mb-2 block text-sm font-medium">Timeline</label>
+              <label
+                htmlFor="timeline"
+                className="mb-2 block text-sm font-medium"
+              >
+                Timeline
+              </label>
               <input
+                id="timeline"
                 name="timeline"
                 value={form.timeline}
                 onChange={onChange}
@@ -293,8 +446,14 @@ export default function HomePage() {
             </div>
 
             <div className="md:col-span-2">
-              <label className="mb-2 block text-sm font-medium">Message</label>
+              <label
+                htmlFor="message"
+                className="mb-2 block text-sm font-medium"
+              >
+                Message
+              </label>
               <textarea
+                id="message"
                 name="message"
                 value={form.message}
                 onChange={onChange}
@@ -306,6 +465,7 @@ export default function HomePage() {
 
           <button
             type="submit"
+            disabled={status === "submitting"}
             className="mt-6 inline-flex w-full items-center justify-center rounded-2xl bg-stone-900 px-5 py-4 text-sm font-semibold text-white"
           >
             <Send className="mr-2 h-4 w-4" />
@@ -313,15 +473,47 @@ export default function HomePage() {
           </button>
 
           {status === "success" && (
-            <p className="mt-4 text-sm text-green-700">Your inquiry was submitted successfully.</p>
+            <p role="status" className="mt-4 text-sm text-green-700">
+              Your inquiry was submitted successfully.
+            </p>
           )}
 
           {status === "error" && (
-            <p className="mt-4 text-sm text-red-700">Something went wrong. Please try again.</p>
+            <p role="alert" className="mt-4 text-sm text-red-700">
+              We couldn’t send your inquiry. Please try again later or use the
+              chat to get in touch.
+            </p>
           )}
         </form>
       </section>
-<ChatWidget />   
- </main>
+      <footer className="site-footer">
+        <div className="footer-top">
+          <a className="brand-lockup" href="#top">
+            <Image
+              src="/brand/fhh-monogram.svg"
+              width={50}
+              height={50}
+              alt=""
+            />
+            <span>
+              Faith Hill Holdings<small>LLC · CENTRAL MAINE</small>
+            </span>
+          </a>
+          <p>
+            Local roots.
+            <br />
+            Lasting possibilities.
+          </p>
+          <a href="#top" className="text-link">
+            Back to top <ArrowUpRight size={16} />
+          </a>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Faith Hill Holdings LLC</span>
+          <span>Winslow, Maine</span>
+        </div>
+      </footer>
+      <ChatWidget />
+    </main>
   );
 }

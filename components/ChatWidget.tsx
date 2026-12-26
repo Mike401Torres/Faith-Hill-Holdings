@@ -42,7 +42,7 @@ export default function ChatWidget() {
   }, [open, sessionId]);
 
   const sendMessage = async () => {
-    if (!input.trim()) return;
+    if (loading || !input.trim()) return;
 
     const userMessage: ChatMessage = {
       role: "user",
@@ -96,7 +96,7 @@ export default function ChatWidget() {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-stone-900 px-5 py-4 text-sm font-semibold text-white shadow-2xl"
+          className="chat-launcher fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-stone-900 px-5 py-4 text-sm font-semibold text-white shadow-2xl"
         >
           <MessageCircle className="h-5 w-5" />
           Ask a Question
@@ -104,13 +104,17 @@ export default function ChatWidget() {
       )}
 
       {open && (
-        <div className="fixed bottom-6 right-6 z-50 flex h-[540px] w-[360px] flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl">
-          <div className="flex items-center justify-between bg-stone-900 px-5 py-4 text-white">
+        <div
+          role="dialog"
+          aria-label="Faith Hill support chat"
+          className="chat-panel fixed bottom-6 right-6 z-50 flex h-[540px] w-[360px] flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl"
+        >
+          <div className="chat-header flex items-center justify-between bg-stone-900 px-5 py-4 text-white">
             <div>
               <p className="text-sm font-semibold">Faith Hill Holdings</p>
               <p className="text-xs text-stone-300">Support Assistant</p>
             </div>
-            <button onClick={() => setOpen(false)}>
+            <button aria-label="Close chat" onClick={() => setOpen(false)}>
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -138,6 +142,7 @@ export default function ChatWidget() {
           <div className="border-t border-stone-200 bg-white p-3">
             <div className="flex items-center gap-2">
               <input
+                aria-label="Your question"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => {
@@ -150,6 +155,8 @@ export default function ChatWidget() {
                 className="flex-1 rounded-2xl border border-stone-300 px-4 py-3 text-sm outline-none"
               />
               <button
+                aria-label="Send message"
+                disabled={loading || !input.trim()}
                 onClick={sendMessage}
                 className="rounded-2xl bg-stone-900 px-4 py-3 text-white"
               >
